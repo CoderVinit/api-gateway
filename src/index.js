@@ -41,9 +41,9 @@ app.use('/api/auth', createProxyMiddleware({
   pathRewrite: (path) => '/api/auth' + path.replace(/^\/api\/auth/, ''),
   changeOrigin: true,
   cookieDomainRewrite: '',
-  // Increase timeouts to better handle cold starts and slow upstreams
-  timeout: 20000,
-  proxyTimeout: 30000,
+  // Increase timeouts to handle Render free tier cold starts (50-60s)
+  timeout: 90000,
+  proxyTimeout: 90000,
   onProxyReq: (proxyReq, req) => {
     if (req.headers.cookie) proxyReq.setHeader('cookie', req.headers.cookie);
     if (req.headers.authorization) proxyReq.setHeader('authorization', req.headers.authorization);
@@ -98,10 +98,10 @@ app.get("/health", (req, res) => {
 const proxyOptions = {
   changeOrigin: true,
   cookieDomainRewrite: "",
-  // time waiting for initial connection to target
-  timeout: 20000,
+  // time waiting for initial connection to target (handle cold starts)
+  timeout: 90000,
   // time waiting for target to respond after connection
-  proxyTimeout: 30000,
+  proxyTimeout: 90000,
   onProxyReq: (proxyReq, req) => {
     if (req.headers.cookie) proxyReq.setHeader('cookie', req.headers.cookie);
     if (req.headers.authorization) proxyReq.setHeader('authorization', req.headers.authorization);
