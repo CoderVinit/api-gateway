@@ -138,19 +138,19 @@ const proxyOptions = {
 
 // Route to remaining services
 
-app.use('/api/shops', createProxyMiddleware({
+app.use('/api/shop', createProxyMiddleware({
   target: process.env.SHOP_SERVICE_URL,
-  pathRewrite: { '^/api/shops': '/api/shops' },
+  pathRewrite: { '^/api/shop': '/api/shop' },
   ...proxyOptions
 }));
 
-app.use('/api/items', createProxyMiddleware({
+app.use('/api/item', createProxyMiddleware({
   target: process.env.SHOP_SERVICE_URL,
-  pathRewrite: { '^/api/items': '/api/items' },
+  pathRewrite: { '^/api/item': '/api/item' },
   ...proxyOptions
 }));
 
-app.use('/api/orders', createProxyMiddleware({
+app.use('/api/order', createProxyMiddleware({
   target: process.env.ORDER_SERVICE_URL,
   ...proxyOptions
 }));
